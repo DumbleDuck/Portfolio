@@ -40,12 +40,79 @@
     <section id="projects" class="section">
       <h2>Projects</h2>
       <div class="grid">
-        <article class="card">
-          <h3>Project One</h3>
-          <p>Short description of the project and the problem it solves.</p>
-          <div class="links">
-            <a href="#">Live</a>
-            <a href="#">Code</a>
+        <article class="card card-featured showcase">
+          <p class="eyebrow">Master's thesis · Auxsys · 2026</p>
+          <h3>Learning-Based Locomotion for the Muli Quadruped</h3>
+          <p>
+            Muli is a ~140&nbsp;kg high-payload quadruped built by Auxsys. I trained its
+            locomotion policy in Isaac Lab with PPO and teacher–student distillation,
+            matched the simulator to the hardware through system identification, and
+            deployed the policy on the robot over ROS&nbsp;2. Using only proprioception,
+            it walks over uneven, muddy ground with extra payload and recovers from
+            stumbles and kicks.
+          </p>
+          <ul class="tags">
+            <li>Isaac Lab</li>
+            <li>PPO</li>
+            <li>Teacher–student distillation</li>
+            <li>Sim-to-real</li>
+            <li>CMA-ES system ID</li>
+            <li>ROS 2</li>
+          </ul>
+
+          <figure class="lead-media">
+            <video src="Media/Muli/training_flat_vs_rough.mp4" poster="Media/Muli/training_flat_vs_rough.jpg"
+                   width="1940" height="540" muted loop playsinline preload="none" data-autoplay></video>
+            <figcaption><strong>Training in simulation.</strong> Policy rollouts in Isaac Lab on flat ground (left) and rough terrain with stairs (right). Arrows show commanded and actual base velocity.</figcaption>
+          </figure>
+
+          <div class="media-row">
+            <figure style="--ar: 0.854">
+              <video src="Media/Muli/opener.mp4" poster="Media/Muli/opener.jpg"
+                     width="960" height="1124" muted loop playsinline preload="none" data-autoplay></video>
+              <figcaption><strong>Field tests.</strong> Lab, outdoor and forest runs, including walking with payload.</figcaption>
+            </figure>
+            <figure style="--ar: 1">
+              <video src="Media/Muli/kick.mp4" poster="Media/Muli/kick.jpg"
+                     width="720" height="720" muted loop playsinline preload="none" data-autoplay></video>
+              <figcaption><strong>Disturbance rejection.</strong> Staying on its feet after being kicked.</figcaption>
+            </figure>
+          </div>
+
+          <div class="media-row">
+            <figure style="--ar: 1.778">
+              <video src="Media/Muli/fall_recovery.mp4" poster="Media/Muli/fall_recovery.jpg"
+                     width="960" height="540" muted loop playsinline preload="none" data-autoplay></video>
+              <figcaption><strong>Fall recovery.</strong> Catching a stumble on loose forest ground.</figcaption>
+            </figure>
+            <figure style="--ar: 1.778">
+              <video src="Media/Muli/pace_identification.mp4" poster="Media/Muli/pace_identification.jpg"
+                     width="480" height="270" muted loop playsinline preload="none" data-autoplay></video>
+              <figcaption><strong>System identification (PACE).</strong> Joint excitation runs on the real robot; CMA-ES fits the actuator parameters and command delay so the simulated joints track the real encoder data.</figcaption>
+            </figure>
+          </div>
+        </article>
+
+        <article class="card card-featured">
+          <h3>Robotics Course Labs</h3>
+          <p>Lab exercises I designed and ran as a student assistant for the robotics course, covering path planning and point-cloud localization.</p>
+          <div class="media-gallery">
+            <figure>
+              <img src="Media/RS/rrt.png" alt="RRT path planning visualization" loading="lazy" />
+              <figcaption>RRT path planning</figcaption>
+            </figure>
+            <figure>
+              <video src="Media/RS/ICP.mp4" controls preload="metadata"></video>
+              <figcaption>ICP point-cloud registration</figcaption>
+            </figure>
+            <figure>
+              <video src="Media/RS/bug1.mp4" controls preload="metadata"></video>
+              <figcaption>Bug walkthrough 1</figcaption>
+            </figure>
+            <figure>
+              <video src="Media/RS/bug2.mp4" controls preload="metadata"></video>
+              <figcaption>Bug walkthrough 2</figcaption>
+            </figure>
           </div>
         </article>
         <article class="card">
