@@ -8,6 +8,7 @@
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+
   <header class="nav">
     <div class="nav-inner">
       <a href="#top" class="logo">Anant Bhatnagar</a>
@@ -21,8 +22,8 @@
 
   <main>
     <section id="top" class="hero">
-      <h1>Hi, I'm Anant.</h1>
-      <p class="subtitle">A short line about what you do — e.g. software engineer building things on the web.</p>
+      <h1>Hey, I'm Anant &#128075;</h1>
+      <p class="subtitle">I teach robots how to behave &#129302; Robot learning engineer, taking simulations to real hardware.  </p>
       <div class="cta">
         <a href="#projects" class="btn btn-primary">View Projects</a>
         <a href="#contact" class="btn">Get in Touch</a>
@@ -32,45 +33,54 @@
     <section id="about" class="section">
       <h2>About</h2>
       <p>
-        Write a couple of sentences about yourself here — your background,
-        what you're currently working on, and what interests you.
+        I'm a robot learning engineer with a passion for bridging the gap between simulation and the real world. I'm currently pursuing my 
+        Master's in Robotic Systems Engineering at RWTH Aachen University, alongside working on learning-based locomotion 
+        for Muli, Auxsys' in-house quadruped robot. My research interests include robot learning, sim-to-real transfer, 
+        and optimisation-based control.
       </p>
     </section>
 
     <section id="projects" class="section">
       <h2>Projects</h2>
       <div class="grid">
-        <article class="card card-featured showcase">
-          <p class="eyebrow">Master's thesis · Auxsys · 2026</p>
+
+        <article class="card card-featured showcase project-lead">
+          <p class="eyebrow">Internship &amp; Master's thesis · Auxsys · 2025–Present</p>
           <h3>Learning-Based Locomotion for the Muli Quadruped</h3>
+          <!-- Description: Learning-Based Locomotion for the Muli Quadruped -->
           <p>
             Muli is a ~140&nbsp;kg high-payload quadruped built by Auxsys. I trained its
-            locomotion policy in Isaac Lab with PPO and teacher–student distillation,
-            matched the simulator to the hardware through system identification, and
-            deployed the policy on the robot over ROS&nbsp;2. Using only proprioception,
-            it walks over uneven, muddy ground with extra payload and recovers from
-            stumbles and kicks.
+            locomotion policy utilising PPO and teacher–student distillation and deployed
+            it on the robot over ROS&nbsp;2. To close the sim-to-real gap, I modelled the
+            actuators, including the four-bar knee transmission, and identified the
+            parameters using measurement-based and optimisation-based (PACE with
+            CMA-ES) methods. A custom state machine handles seamless transitions from
+            sitting to standing and into the locomotion policy. The policy shown below
+            uses only proprioception to traverse uneven, muddy ground with extra payload
+            and recovers from falls and external perturbations.
           </p>
           <ul class="tags">
             <li>Isaac Lab</li>
             <li>PPO</li>
             <li>Teacher–student distillation</li>
             <li>Sim-to-real</li>
+            <li>Actuator modelling</li>
             <li>CMA-ES system ID</li>
             <li>ROS 2</li>
+            <li>QP-based whole-body IK</li>
           </ul>
 
           <figure class="lead-media">
             <video src="Media/Muli/training_flat_vs_rough.mp4" poster="Media/Muli/training_flat_vs_rough.jpg"
                    width="1940" height="540" muted loop playsinline preload="none" data-autoplay></video>
-            <figcaption><strong>Training in simulation.</strong> Policy rollouts in Isaac Lab on flat ground (left) and rough terrain with stairs (right). Arrows show commanded and actual base velocity.</figcaption>
+            <figcaption><strong>Training in simulation.</strong> Proprioceptive policy (left) and LiDAR-based policy (right). Arrows show commanded and actual base velocity.</figcaption>
           </figure>
 
           <div class="media-row">
             <figure style="--ar: 0.854">
               <video src="Media/Muli/opener.mp4" poster="Media/Muli/opener.jpg"
                      width="960" height="1124" muted loop playsinline preload="none" data-autoplay></video>
-              <figcaption><strong>Field tests.</strong> Lab, outdoor and forest runs, including walking with payload.</figcaption>
+              <figcaption><strong>Field tests.</strong> Runs on inclines, flat ground and muddy terrain with payload.</figcaption>
             </figure>
             <figure style="--ar: 1">
               <video src="Media/Muli/kick.mp4" poster="Media/Muli/kick.jpg"
@@ -83,19 +93,21 @@
             <figure style="--ar: 1.778">
               <video src="Media/Muli/fall_recovery.mp4" poster="Media/Muli/fall_recovery.jpg"
                      width="960" height="540" muted loop playsinline preload="none" data-autoplay></video>
-              <figcaption><strong>Fall recovery.</strong> Catching a stumble on loose forest ground.</figcaption>
+              <figcaption><strong>Fall recovery.</strong> Catching a stumble on loose forest ground with one motor disabled.</figcaption>
             </figure>
             <figure style="--ar: 1.778">
               <video src="Media/Muli/pace_identification.mp4" poster="Media/Muli/pace_identification.jpg"
                      width="480" height="270" muted loop playsinline preload="none" data-autoplay></video>
-              <figcaption><strong>System identification (PACE).</strong> Joint excitation runs on the real robot; CMA-ES fits the actuator parameters and command delay so the simulated joints track the real encoder data.</figcaption>
+              <figcaption><strong>System identification.</strong> CMA-ES-based joint parameter estimation on the real robot.</figcaption>
             </figure>
           </div>
         </article>
 
         <article class="card card-featured">
-          <h3>Robotics Course Labs</h3>
-          <p>Lab exercises I designed and ran as a student assistant for the robotics course, covering path planning and point-cloud localization.</p>
+          <p class="eyebrow">Student Assistant (HiWi) · IGMR, RWTH Aachen · 2025–2026</p>
+          <h3>Robotic Systems Labs</h3>
+          <!-- Description: Robotics Course Labs -->
+          <p>Lab exercises I designed and ran for the Robotic Systems course at the Institute of Mechanism Theory, Machine Dynamics and Robotics (IGMR), RWTH Aachen, covering path planning and point-cloud localisation.</p>
           <div class="media-gallery">
             <figure>
               <img src="Media/RS/rrt.png" alt="RRT path planning visualization" loading="lazy" />
@@ -103,35 +115,195 @@
             </figure>
             <figure>
               <video src="Media/RS/ICP.mp4" controls preload="metadata"></video>
-              <figcaption>ICP point-cloud registration</figcaption>
+              <figcaption>ICP point-cloud localisation</figcaption>
             </figure>
             <figure>
               <video src="Media/RS/bug1.mp4" controls preload="metadata"></video>
-              <figcaption>Bug walkthrough 1</figcaption>
+              <figcaption>Bug 1 planner</figcaption>
             </figure>
             <figure>
               <video src="Media/RS/bug2.mp4" controls preload="metadata"></video>
-              <figcaption>Bug walkthrough 2</figcaption>
+              <figcaption>Bug 2 planner</figcaption>
             </figure>
           </div>
         </article>
-        <article class="card">
-          <h3>Project Two</h3>
-          <p>Short description of the project and the problem it solves.</p>
-          <div class="links">
-            <a href="#">Live</a>
-            <a href="#">Code</a>
+
+        <article class="card card-featured showcase">
+          <p class="eyebrow">LeRobot Worldwide Hackathon · Robotics Collective e.V. · 2025</p>
+          <h3>Imitation Learning on the AgileX PiPer Arm</h3>
+          <!-- Description: Imitation Learning on the AgileX PiPer Arm -->
+          <p>
+            I trained an AgileX PiPer robotic arm to sort coloured objects with the LeRobot
+            framework, using an ACT (Action Chunking Transformer) policy learned by imitation
+            from teleoperated demonstrations. The arm was teleoperated both with a game
+            controller and with phone-based AR.
+          </p>
+          <ul class="tags">
+            <li>LeRobot</li>
+            <li>ACT</li>
+            <li>Imitation learning</li>
+            <li>Teleoperation</li>
+          </ul>
+
+          <div class="media-row">
+            <figure style="--ar: 1.778">
+              <video src="Media/LeRobot/teleop_ar.mp4" poster="Media/LeRobot/teleop_ar.jpg"
+                     width="960" height="540" muted loop playsinline preload="none" data-autoplay></video>
+              <figcaption><strong>AR teleoperation.</strong> The arm follows the pose of a handheld phone.</figcaption>
+            </figure>
+            <figure style="--ar: 1.778">
+              <video src="Media/LeRobot/teleop_controller.mp4" poster="Media/LeRobot/teleop_controller.jpg"
+                     width="960" height="540" muted loop playsinline preload="none" data-autoplay></video>
+              <figcaption><strong>Controller teleoperation.</strong> Driving the arm with a game controller.</figcaption>
+            </figure>
           </div>
         </article>
-        <article class="card">
-          <h3>Project Three</h3>
-          <p>Short description of the project and the problem it solves.</p>
+
+        <article class="card card-featured showcase">
+          <p class="eyebrow">Robotic Sensor Systems · Course project · 2025</p>
+          <h3>Sensor-Controlled Robot in a Unity Open World</h3>
+          <!-- Description: Sensor-Controlled Robot in a Unity Open World -->
+          <p>
+            An ESP8266 streams sensor readings to Unity over MQTT to control a robot in an
+            open-world scene. A Kalman filter on the ESP fuses the MPU6050's accelerometer and
+            gyroscope into roll and pitch, which drive movement and camera panning. A rotary
+            encoder handles jumping and speed, an IR sensor opens doors, and a touch pin
+            switches on party mode.
+          </p>
+          <ul class="tags">
+            <li>ESP8266</li>
+            <li>MPU6050</li>
+            <li>Kalman filter</li>
+            <li>MQTT</li>
+            <li>Unity / C#</li>
+          </ul>
+
+          <div class="media-row">
+            <figure class="half" style="--ar: 0.5624">
+              <video src="Media/ESP/movement_doors.mp4" poster="Media/ESP/movement_doors.jpg"
+                     width="478" height="850" muted loop playsinline preload="none" data-autoplay></video>
+              <figcaption><strong>Movement &amp; doors.</strong> Tilting the IMU steers the robot.</figcaption>
+            </figure>
+            <figure class="half" style="--ar: 0.5624">
+              <video src="Media/ESP/jump_party.mp4" poster="Media/ESP/jump_party.jpg"
+                     width="478" height="850" muted loop playsinline preload="none" data-autoplay></video>
+              <figcaption><strong>Jumping &amp; party mode.</strong> Encoder and touch inputs.</figcaption>
+            </figure>
+            <figure class="half" style="--ar: 0.75">
+              <img src="Media/ESP/circuit.jpg" width="600" height="800" loading="lazy"
+                   alt="Breadboard with an ESP8266 NodeMCU, rotary encoder, IR sensor and MPU6050" />
+              <figcaption><strong>Hardware.</strong> ESP8266 NodeMCU with encoder, IR sensor and MPU6050.</figcaption>
+            </figure>
+          </div>
           <div class="links">
-            <a href="#">Live</a>
-            <a href="#">Code</a>
+            <a href="https://github.com/DumbleDuck/Unity-Sensor-Integration" target="_blank" rel="noopener">Code</a>
+          </div>
+        </article>
+
+        <article class="card card-featured showcase">
+          <p class="eyebrow">Independent projects · 2024</p>
+          <h3>Miscellaneous RL &amp; ROS 2 Projects</h3>
+          <!-- Description: Miscellaneous RL & ROS 2 Projects -->
+          <p>
+            Smaller projects where I implemented reinforcement-learning algorithms from
+            scratch and built ROS&nbsp;2 packages simulated in Gazebo.
+          </p>
+          <ul class="tags">
+            <li>Double DQN</li>
+            <li>Double Q-learning</li>
+            <li>PyTorch</li>
+            <li>Gymnasium</li>
+            <li>ROS 2</li>
+            <li>Gazebo</li>
+          </ul>
+
+          <div class="media-row">
+            <figure style="--ar: 1.328">
+              <video src="Media/Misc/cartpole_ddqn.mp4" poster="Media/Misc/cartpole_ddqn.jpg"
+                     width="364" height="274" muted loop playsinline preload="none" data-autoplay></video>
+              <figcaption><strong>Double DQN · CartPole.</strong> Online and target networks with a replay buffer and ε-greedy exploration, trained to balance CartPole-v1. <a href="https://github.com/DumbleDuck/Cartpole_Balancer_DDQN" target="_blank" rel="noopener">Code</a></figcaption>
+            </figure>
+            <figure style="--ar: 1">
+              <video src="Media/Misc/frozenlake_double_q.mp4" poster="Media/Misc/frozenlake_double_q.jpg"
+                     width="512" height="512" muted loop playsinline preload="none" data-autoplay></video>
+              <figcaption><strong>Double Q-learning · FrozenLake.</strong> Tabular agent with two Q-tables updated at random to remove overestimation bias. <a href="https://github.com/DumbleDuck/Maze_Solver_using_Double_QLearning" target="_blank" rel="noopener">Code</a></figcaption>
+            </figure>
+          </div>
+
+          <figure class="lead-media">
+            <video src="Media/Misc/ros2_homing.mp4" poster="Media/Misc/ros2_homing.jpg"
+                   width="800" height="402" muted loop playsinline preload="none" data-autoplay></video>
+            <figcaption><strong>ROS 2 homing service · Gazebo.</strong> A custom ROS 2 service parks a differential-drive robot at a requested (x, y, yaw) pose using odometry, and refuses to move if no odometry is received. <a href="https://github.com/DumbleDuck/DiffDrive-Robot-Homing-Service" target="_blank" rel="noopener">Code</a></figcaption>
+          </figure>
+        </article>
+
+        <article class="card card-featured showcase">
+          <p class="eyebrow">Research &amp; Teaching Assistant · Shiv Nadar University · 2020–2021</p>
+          <h3>Mixing-Extruder 3D Printer for Graded Materials</h3>
+          <!-- Description: Mixing-Extruder 3D Printer for Graded Materials -->
+          <p>
+            I converted a Creality Ender 3 into a two-filament mixing printer for producing
+            functionally graded materials. The mixing chamber was designed using CFD in Abaqus
+            to improve blending by 20%. I replaced the stock board with an MKS Gen L to drive 
+            a second extruder and configured Marlin as a mixing extruder. I also trained a VGGNet-based
+            defect-detection model that monitors prints through OctoPrint.
+          </p>
+          <ul class="tags">
+            <li>Mechatronics</li>
+            <li>CAD</li>
+            <li>Abaqus CFD</li>
+            <li>MKS Gen L</li>
+            <li>Marlin firmware</li>
+            <li>VGGNet</li>
+            <li>OctoPrint</li>
+          </ul>
+
+          <div class="media-row">
+            <figure class="half" style="--ar: 0.776">
+              <img src="Media/Printer/printer_modified.jpg" width="496" height="639" loading="lazy"
+                   alt="Modified Ender 3 with a second extruder and mixing hotend" />
+              <figcaption><strong>Modified printer.</strong> Second extruder and mixing hotend on the Ender 3.</figcaption>
+            </figure>
+            <figure class="half" style="--ar: 0.9125">
+              <img src="Media/Printer/hotend_mount.jpg" width="730" height="800" loading="lazy"
+                   alt="CAD render of two hotend heatsinks feeding a single heater block and nozzle" />
+              <figcaption><strong>Mixing hotend (CAD).</strong> Two filament inputs, one nozzle.</figcaption>
+            </figure>
+            <figure style="--ar: 1.333">
+              <img src="Media/Printer/print_samples.jpg" width="1000" height="750" loading="lazy"
+                   alt="Sample prints, including a multicoloured FDM part" />
+              <figcaption><strong>Sample prints.</strong> Including a multicoloured part.</figcaption>
+            </figure>
+          </div>
+
+          <figure class="lead-media figure-narrow">
+            <img src="Media/Printer/marlin_mixing.jpg" width="1000" height="295" loading="lazy"
+                 alt="Marlin firmware screen showing a 20:80 mixing ratio" />
+            <figcaption><strong>Custom Marlin firmware.</strong> Mixing extruder running at a 20:80 filament ratio.</figcaption>
+          </figure>
+
+          <div class="links">
+            <a href="https://github.com/DumbleDuck/Multi-Extruder-Ender-3" target="_blank" rel="noopener">Code &amp; STL files</a>
           </div>
         </article>
       </div>
+    </section>
+
+    <section id="publications" class="section">
+      <h2>Publications</h2>
+      <p class="section-note">Computational mechanics research from my time at Shiv Nadar University.</p>
+      <ol class="pubs">
+        <li>
+          <a class="pub-title" href="https://doi.org/10.1016/j.mtcomm.2021.102089" target="_blank" rel="noopener">Mean-field homogenization coupled low-velocity impact analysis of nano fibre reinforced composites</a>
+          <div class="pub-authors"><strong>A. S. Bhatnagar</strong>, A. Gupta, G. Arora, S. Padmanabhan, R. G. Burela</div>
+          <div class="pub-venue"><em>Materials Today Communications</em>, vol. 26, 102089, 2021</div>
+        </li>
+        <li>
+          <a class="pub-title" href="https://doi.org/10.1177/1464420720961426" target="_blank" rel="noopener">Meso–macro-scale computational analysis of boron nitride nanotube-reinforced aluminium and epoxy nanocomposites: A case study on crack propagation</a>
+          <div class="pub-authors">S. Padmanabhan, A. Gupta, G. Arora, H. Pathak, R. G. Burela, <strong>A. S. Bhatnagar</strong></div>
+          <div class="pub-venue"><em>Proc. IMechE, Part L: Journal of Materials: Design and Applications</em>, vol. 235, no. 2, pp. 293–308, 2021</div>
+        </li>
+      </ol>
     </section>
 
     <section id="contact" class="section">
@@ -139,8 +311,8 @@
       <p>Feel free to reach out.</p>
       <div class="social">
         <a href="mailto:anant.bhatnagar@rwth-aachen.de">Email</a>
-        <a href="https://github.com/">GitHub</a>
-        <a href="https://linkedin.com/">LinkedIn</a>
+        <a href="https://github.com/DumbleDuck" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://www.linkedin.com/in/anant-bhatnagar98/" target="_blank" rel="noopener">LinkedIn</a>
       </div>
     </section>
   </main>

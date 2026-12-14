@@ -85,7 +85,6 @@ main {
 .subtitle {
   color: var(--muted);
   font-size: 1.1rem;
-  max-width: 500px;
 }
 
 .cta {
@@ -189,7 +188,7 @@ main {
   text-transform: uppercase;
 }
 
-.showcase h3 {
+.project-lead h3 {
   font-size: 1.4rem;
   margin-bottom: 0.5rem;
 }
@@ -215,7 +214,8 @@ main {
   margin: 0;
 }
 
-.showcase video {
+.showcase video,
+.showcase img {
   display: block;
   width: 100%;
   height: auto;
@@ -239,6 +239,10 @@ main {
   margin-top: 1.25rem;
 }
 
+.showcase .figure-narrow {
+  max-width: 440px;
+}
+
 /* Each figure grows in proportion to its aspect ratio (--ar),
    so videos in a row share the same height without cropping. */
 .media-row {
@@ -253,15 +257,54 @@ main {
   min-width: 0;
 }
 
+/* On phones, rows stack; figures marked .half (tall portrait clips) pair up instead. */
 @media (max-width: 600px) {
   .media-row {
-    flex-direction: column;
+    flex-wrap: wrap;
+    justify-content: center;
   }
 
   .media-row figure {
-    flex: none;
-    width: 100%;
+    flex: 1 1 100%;
   }
+
+  .media-row figure.half {
+    flex: 0 1 calc(50% - 0.5rem);
+  }
+}
+
+/* Publications */
+.section-note {
+  color: var(--muted);
+  margin-top: -0.25rem;
+}
+
+.pubs {
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0 0;
+  display: grid;
+  gap: 1.1rem;
+}
+
+.pubs li {
+  padding-left: 1rem;
+  border-left: 2px solid var(--border);
+}
+
+.pub-title {
+  font-weight: 600;
+}
+
+.pub-authors,
+.pub-venue {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.pub-authors strong {
+  color: var(--fg);
+  font-weight: 600;
 }
 
 .social {
